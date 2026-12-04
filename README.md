@@ -1,4 +1,4 @@
-# FaHuSa Games v2.2
+# FaHuSa Games v2.3
 
 **Fa**timah • **Hu**sain • **Sa**tria — Belajar, bermain, bertumbuh.
 
@@ -11,13 +11,43 @@ PWA edukasi touchscreen usia 3–7 tahun. Delapan modul: angka, huruf, bentuk, p
 | ![Kak Fatimah](characters/fatimah.webp) | ![Bang Husain](characters/husain.webp) | ![Adik Satria](characters/satria.webp) |
 | Kakak pertama | Abang kedua | Adik ketiga |
 
-Karakter ditampilkan pada beranda dan selama permainan. Ketiga aset ikut dicache untuk mode offline. Pilihan foto lokal yang telah disimpan tetap dihormati; gunakan tombol kembali ke ilustrasi di ruang orang tua untuk memakai karakter bawaan.
+Karakter ditampilkan pada beranda dan selama permainan. Ketiga aset ikut dicache untuk mode offline. Pilihan foto lokal yang telah disimpan tetap dihormati; gunakan tombol kembali ke karikatur di ruang orang tua untuk memakai karakter bawaan.
 
-## Jalankan
+## Cara menggunakan (Windows, Android dan iPhone)
 
 - Windows: klik START-WINDOWS.cmd jika Python 3 terpasang, lalu buka http://localhost:8770/.
 - GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root) → Save. Setelah deployment sukses, alamat umumnya https://agusperdanawindarto.github.io/FaHuSa-Games/.
 - Android: Chrome → Instal aplikasi/Tambahkan ke layar utama. iOS: Safari → Bagikan → Tambahkan ke Layar Utama. Tunggu cache offline siap.
+
+### 1. Buka aplikasi
+Unduh [ZIP branch main](https://github.com/agusperdanawindarto/FaHuSa-Games/archive/refs/heads/main.zip), ekstrak semua file, dan jalankan START-WINDOWS.cmd. Jendela server harus tetap terbuka. Jika Python belum tersedia, instal Python 3. Port localhost tetap 8770 agar riwayat tetap berada pada origin yang sama.
+
+### 2. Pilih pemandu dan usia
+Pada beranda pilih Kak Fatimah, Bang Husain, atau Adik Satria. Pilih kembali untuk mengaktifkan pemandu otomatis per modul. Tentukan usia 3–4, 5–6, atau 7 tahun.
+
+### 3. Pilih permainan
+| Permainan | Cara bermain |
+| --- | --- |
+| Dunia Angka | Hitung objek atau jawab operasi hitung. |
+| Dunia Huruf | Cocokkan huruf, pilih huruf awal atau akhir kata. |
+| Warna dan Bentuk | Pilih bentuk sesuai petunjuk. |
+| Logika dan Puzzle | Lanjutkan pola bentuk. |
+| Daya Ingat | Amati gambar, tekan Saya siap, jawab gambar atau posisi. |
+| Mengenal Emosi | Cocokkan ekspresi atau situasi dengan kemungkinan perasaan. |
+| Menjiplak Garis | Ikuti garis putus-putus dengan jari/mouse. |
+| Studio Kreativitas | Pilih warna dan gambar bebas. |
+
+### 4. Selesaikan sesi
+Jawab dengan menyentuh pilihan; tekan Lanjut setelah jawaban benar. Sesi soal terdiri dari lima latihan. Pada modul gambar, buat gambar atau garis terlebih dahulu dan tekan Selesai. Tombol Dengarkan menggunakan suara Indonesia lokal jika tersedia.
+
+### 5. Laporan orang tua
+Tekan Orang tua untuk melihat latihan, jawaban mandiri, dan level per kelompok usia. Latihan menggambar tidak diberi nilai kecerdasan. Tiga jawaban mandiri berturut-turut menaikkan level; dua kesalahan dalam satu soal menurunkannya setelah soal selesai.
+
+### 6. Instal dan offline
+Aktifkan GitHub Pages terlebih dahulu untuk akses HP lewat HTTPS. Buka situs di browser HP, pilih Pasang aplikasi atau Tambahkan ke layar utama. Tunggu status Permainan siap offline. Tes dengan mode pesawat lalu buka kembali aplikasi. Jangan hapus data situs jika ingin mempertahankan riwayat.
+
+## Screenshot dan pengujian
+Panduan screenshot aktual dihasilkan oleh pengujian browser dalam workflow QA (jika berhasil). Lihat [Actions](https://github.com/agusperdanawindarto/FaHuSa-Games/actions). Jangan anggap perangkat fisik telah teruji hanya karena simulasi browser berhasil.
 
 ## Privasi dan batasan
 
