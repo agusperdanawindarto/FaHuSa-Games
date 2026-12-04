@@ -47,7 +47,11 @@ Tekan Orang tua untuk melihat latihan, jawaban mandiri, dan level per kelompok u
 Aktifkan GitHub Pages terlebih dahulu untuk akses HP lewat HTTPS. Buka situs di browser HP, pilih Pasang aplikasi atau Tambahkan ke layar utama. Tunggu status Permainan siap offline. Tes dengan mode pesawat lalu buka kembali aplikasi. Jangan hapus data situs jika ingin mempertahankan riwayat.
 
 ## Screenshot dan pengujian
-Panduan screenshot aktual dihasilkan oleh pengujian browser dalam workflow QA (jika berhasil). Lihat [Actions](https://github.com/agusperdanawindarto/FaHuSa-Games/actions). Jangan anggap perangkat fisik telah teruji hanya karena simulasi browser berhasil.
+<!-- SCREENSHOTS:START -->
+Screenshot aktual belum tersedia sampai pengujian browser berhasil. Lihat [Actions](https://github.com/agusperdanawindarto/FaHuSa-Games/actions).
+<!-- SCREENSHOTS:END -->
+
+Pengujian struktur 6.000 soal acak telah lulus. Pengujian Chromium otomatis mencakup delapan modul, laporan, penyimpanan dan offline. Pengujian perangkat fisik tetap diperlukan.
 
 ## Privasi dan batasan
 
