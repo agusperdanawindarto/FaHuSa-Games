@@ -66,7 +66,67 @@ Aktifkan GitHub Pages terlebih dahulu untuk akses HP lewat HTTPS. Buka situs di 
 
 ## Screenshot dan pengujian
 <!-- SCREENSHOTS:START -->
-Screenshot v3.0 akan diterbitkan jika pengujian browser versi ini lulus. Screenshot versi lama bukan bukti pengujian versi baru.
+Screenshot aktual dari pengujian Chromium otomatis; data laporan merupakan data uji, bukan hasil anak.
+
+#### 1. Beranda — pilih pemandu dan usia
+
+![ 1. Beranda — pilih pemandu dan usia ](docs/screenshots/01-beranda.jpg)
+
+#### 2. Dunia Angka
+
+![ 2. Dunia Angka ](docs/screenshots/02-angka.jpg)
+
+#### 3. Dunia Huruf
+
+![ 3. Dunia Huruf ](docs/screenshots/03-huruf.jpg)
+
+#### 4. Warna dan Bentuk
+
+![ 4. Warna dan Bentuk ](docs/screenshots/04-bentuk.jpg)
+
+#### 5. Logika dan Puzzle
+
+![ 5. Logika dan Puzzle ](docs/screenshots/05-pola.jpg)
+
+#### 6. Daya Ingat — amati gambar
+
+![ 6. Daya Ingat — amati gambar ](docs/screenshots/06-daya-ingat-amati.jpg)
+
+#### 7. Daya Ingat — jawab
+
+![ 7. Daya Ingat — jawab ](docs/screenshots/06-memori.jpg)
+
+#### 8. Mengenal Emosi
+
+![ 8. Mengenal Emosi ](docs/screenshots/07-emosi.jpg)
+
+#### 9. Menjiplak Garis
+
+![ 9. Menjiplak Garis ](docs/screenshots/08-motorik.jpg)
+
+#### 10. Studio Kreativitas
+
+![ 10. Studio Kreativitas ](docs/screenshots/09-kreatif.jpg)
+
+#### 11. Ruang Orang Tua
+
+![ 11. Ruang Orang Tua ](docs/screenshots/10-laporan-orang-tua.jpg)
+
+#### 12. Tampilan HP (emulasi Chromium)
+
+![ 12. Tampilan HP (emulasi Chromium) ](docs/screenshots/11-hp.jpg)
+
+#### 13. Peta 10 level terkunci
+
+![ 13. Peta 10 level terkunci ](docs/screenshots/12-peta-level.jpg)
+
+#### 14. Level berikutnya terbuka
+
+![ 14. Level berikutnya terbuka ](docs/screenshots/13-level-terbuka.jpg)
+
+#### 15. Ulangi level jika belum lulus
+
+![ 15. Ulangi level jika belum lulus ](docs/screenshots/14-level-ulang.jpg)
 <!-- SCREENSHOTS:END -->
 
 Pemeriksaan struktur 18.000 soal acak (3 kelompok usia × 6 modul × 10 level × 100 soal) serta pengujian aturan level dan target gambar telah lulus. Pengujian Chromium otomatis mencakup delapan modul, laporan, penyimpanan dan offline. Pengujian perangkat fisik tetap diperlukan.
