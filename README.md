@@ -1,8 +1,17 @@
-# FaHuSa Games v2.1
+# FaHuSa Games v2.2
 
 **Fa**timah • **Hu**sain • **Sa**tria — Belajar, bermain, bertumbuh.
 
-PWA edukasi touchscreen usia 3–7 tahun. Delapan modul: angka, huruf, bentuk, pola, daya ingat, emosi, menjiplak, menggambar. Enam modul soal memiliki level adaptif berbasis jawaban; dua modul gambar tidak dinilai otomatis. Pemandu bisa dipilih atau mengikuti modul. Ilustrasi vektor didasarkan pada konsep karakter keluarga, bukan konversi foto. Tidak ada foto asli dalam repo publik. Foto pribadi opsional dapat dipilih melalui Ruang orang tua dan tetap di penyimpanan browser.
+PWA edukasi touchscreen usia 3–7 tahun. Delapan modul: angka, huruf, bentuk, pola, daya ingat, emosi, menjiplak, menggambar. Enam modul soal memiliki level adaptif berbasis jawaban; dua modul gambar tidak dinilai otomatis. Pemandu bisa dipilih atau mengikuti modul. Karakter bawaan adalah tiga karikatur realistis hasil generasi dari foto referensi keluarga, dengan latar transparan dan format WebP teroptimasi (384 × 512 piksel). Tidak ada foto asli dalam repo publik. Foto pribadi opsional dapat dipilih melalui Ruang orang tua dan tetap di penyimpanan browser.
+
+## Karakter pemandu permainan
+
+| Kak Fatimah | Bang Husain | Adik Satria |
+| --- | --- | --- |
+| ![Kak Fatimah](characters/fatimah.webp) | ![Bang Husain](characters/husain.webp) | ![Adik Satria](characters/satria.webp) |
+| Kakak pertama | Abang kedua | Adik ketiga |
+
+Karakter ditampilkan pada beranda dan selama permainan. Ketiga aset ikut dicache untuk mode offline. Pilihan foto lokal yang telah disimpan tetap dihormati; gunakan tombol kembali ke ilustrasi di ruang orang tua untuk memakai karakter bawaan.
 
 ## Jalankan
 
