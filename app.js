@@ -10,7 +10,7 @@ const rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],shuffle=a=>{
 function imageFor(c){let p=photos[c.id];return typeof p==='string'&&p.startsWith('data:image/jpeg;base64,')?p:'characters/'+c.id+'.webp'}
 function guideCards(){$('guides').replaceChildren();for(let [i,mod] of mods.entries()){let label=$('tiles').children[i]?.querySelector('small');if(label)label.textContent=chars.find(c=>c.id===(selected||mod[4])).name;}for(let c of chars){let b=document.createElement('button');b.className='guide';b.setAttribute('aria-pressed',String(selected===c.id));let im=document.createElement('img');im.src=imageFor(c);im.alt='Karikatur '+c.name;let title=document.createElement('strong');title.textContent=c.name;let role=document.createElement('small');role.textContent=c.role;b.append(im,title,role);b.onclick=()=>{selected=selected===c.id?'':c.id;save();guideCards()};$('guides').append(b)}}
 function say(t){$('guideSpeech').textContent=t}
-function view(id){if(id!=='game'){drawing=false;activePointer=null}for(let x of ['home','levels','game','report'])$(x).classList.toggle('hidden',x!==id);token++;if('speechSynthesis'in window)speechSynthesis.cancel();if(id==='home'){guideCards();updateTiles()}window.scrollTo(0,0)}
+function view(id){if(id!=='game'){drawing=false;activePointer=null;currentStroke=null}for(let x of ['home','levels','game','report'])$(x).classList.toggle('hidden',x!==id);token++;if('speechSynthesis'in window)speechSynthesis.cancel();if(id==='home'){guideCards();updateTiles()}window.scrollTo(0,0)}
 function speech(t){if(!('speechSynthesis'in window)){$('feedback').textContent='Suara belum tersedia.';return}let v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('id')&&x.localService);if(!v){$('feedback').textContent='Suara Indonesia lokal belum tersedia pada perangkat ini.';return}let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.voice=v;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
 const shapes=['circle','square','triangle','diamond','oval','star'], shapeNames={circle:'lingkaran',square:'persegi',triangle:'segitiga',diamond:'belah ketupat',oval:'oval',star:'bintang'},colorNames=['merah','biru','kuning','hijau','ungu','jingga'], colorHex=['#d83e3e','#2875d1','#c58b09','#22864a','#824fc8','#d26c27'];
 const faces=[['🙂','senang'],['😢','sedih'],['😠','marah'],['😨','takut'],['😮','terkejut'],['😌','tenang']];
@@ -32,14 +32,14 @@ kreatif:['Satu warna','Dua warna','Dua area','Tiga area','Tiga warna','Empat are
 function make(m,l,group='3'){const g=group==='7'?2:group==='5'?1:0, n=l<=2&&g===0?2:l>=7&&g>0?4:3;let a,b,ans,seq,pool,opts,prompt,html;
 const numberQ=(prompt,html,answer,say=prompt)=>({prompt,html,answer,say,opts:choices(answer,Array.from({length:9},(_,i)=>Math.max(0,answer+i-4)),n)});
 const wordQ=(prompt,html,answer,others=alphabet)=>({prompt,html,answer,opts:choices(answer,others,n)});
-const cap=[3,5,7,8,9,10,12,14,16,18][l-1]+g*4;
+const cap=(g===0?[3,5,7,6,6,6,6,6,8,8]:g===1?[5,7,10,12,12,14,14,16,18,20]:[8,12,16,18,20,22,24,26,28,30])[l-1];
 if(m==='angka'){
  if(l<=3){a=1+rand(cap);return numberQ('Ada berapa apel?','🍎 '.repeat(a),a)}
  if(l===4){a=1+rand(cap);b=1+rand(cap);if(a===b)b=a+1;return {prompt:pick(['Pilih angka yang lebih besar.','Pilih angka yang lebih kecil.']),html:'',answer:0,opts:[a,b],compare:true};}
  if(l===5||l===9){let step=l===5?1:g+2,a=1+rand(3+g*3);return numberQ('Angka apa berikutnya?', [a,a+step,a+2*step,'?'].join(' · '),a+3*step)}
  a=1+rand(Math.max(2,Math.floor(cap/2)));b=1+rand(Math.max(2,Math.floor(cap/2)));if(l===6)return numberQ('Berapa jumlah semuanya?',g===0?'🍎 '.repeat(a)+' + '+'🍎 '.repeat(b):a+' + '+b+' = ?',a+b,'Berapa '+a+' ditambah '+b+'?');
- if(l===7){if(b>a)[a,b]=[b,a];return numberQ('Berapa yang tersisa?',a+' − '+b+' = ?',a-b,'Berapa '+a+' dikurangi '+b+'?')}
- if(l===8)return numberQ('Angka berapa yang hilang?',a+' + ? = '+(a+b),b);
+ if(l===7){if(b>a)[a,b]=[b,a];return numberQ('Berapa yang tersisa?',g===0?'🍎 '.repeat(a)+' − '+ '🍎 '.repeat(b):a+' − '+b+' = ?',a-b,'Berapa '+a+' dikurangi '+b+'?')}
+ if(l===8)return numberQ('Angka berapa yang hilang?',g===0?'🍎 '.repeat(a)+' + ? = '+(a+b):a+' + ? = '+(a+b),b);
  if(l===10){let sub=rand(2)===1;if(sub&&b>a)[a,b]=[b,a];return numberQ(sub?'Ada '+a+' apel, '+b+' dimakan. Berapa sisa?':'Ada '+a+' apel, ditambah '+b+'. Berapa semuanya?',g===0?(sub?'🍎 '.repeat(a):'🍎 '.repeat(a)+' + '+'🍎 '.repeat(b)):'',sub?a-b:a+b)}
 }
 if(m==='huruf'){
@@ -48,7 +48,7 @@ if(m==='huruf'){
  if(l===3){a=pick(alphabet);return wordQ('Pilih pasangan huruf kecil.',a,a.toLowerCase(),alphabet.map(x=>x.toLowerCase()))}
  a=pick(g===0?words.slice(0,12):words);
  if(l===4||l===5){ans=l===4?a[0]:a.at(-1);return wordQ(l===4?'Huruf apa di awal kata?':'Huruf apa di akhir kata?',a,ans)}
- if(l===6){let pos=1+rand(a.length-2);return wordQ('Lengkapi huruf yang hilang.',a.slice(0,pos)+'□'+a.slice(pos+1),a[pos])}
+ if(l===6){let pos=1+rand(a.length-2);return wordQ('Lihat kata contoh, lalu lengkapi huruf yang hilang.',a+' · '+a.slice(0,pos)+'□'+a.slice(pos+1),a[pos])}
  const pairs=[['BO','LA','BOLA'],['BU','KU','BUKU'],['SA','PI','SAPI'],['RO','TI','ROTI'],['KU','DA','KUDA'],['MA','TA','MATA'],['KA','KI','KAKI'],['TO','PI','TOPI'],['SU','SU','SUSU'],['BU','NGA','BUNGA'],['PI','SANG','PISANG'],['SE','PA','SEPA']].slice(0,g===0?9:11);
  const p=pick(pairs);if(l===7||l===8){let i=l===7?0:1;return wordQ(l===7?'Pilih suku kata awal.':'Pilih suku kata akhir.',p[2],p[i],pairs.map(x=>x[i]))}
  if(l===9)return wordQ('Gabungkan dua suku kata.',p[0]+' + '+p[1],p[2],pairs.map(x=>x[2]));

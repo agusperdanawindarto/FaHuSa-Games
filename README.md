@@ -15,12 +15,12 @@ Karakter ditampilkan pada beranda dan selama permainan. Ketiga aset ikut dicache
 
 ## Cara menggunakan (Windows, Android dan iPhone)
 
-- Windows: klik START-WINDOWS.cmd jika Python 3 terpasang, lalu buka http://localhost:8770/.
+- Windows: klik START-WINDOWS.cmd jika Python 3 terpasang, lalu buka http://127.0.0.1:8770/.
 - GitHub Pages: Settings → Pages → Deploy from a branch → main → /(root) → Save. Setelah deployment sukses, alamat umumnya https://agusperdanawindarto.github.io/FaHuSa-Games/.
 - Android: Chrome → Instal aplikasi/Tambahkan ke layar utama. iOS: Safari → Bagikan → Tambahkan ke Layar Utama. Tunggu cache offline siap.
 
 ### 1. Buka aplikasi
-Unduh [ZIP branch main](https://github.com/agusperdanawindarto/FaHuSa-Games/archive/refs/heads/main.zip), ekstrak semua file, dan jalankan START-WINDOWS.cmd. Jendela server harus tetap terbuka. Jika Python belum tersedia, instal Python 3. Port localhost tetap 8770 agar riwayat tetap berada pada origin yang sama.
+Unduh [ZIP branch main](https://github.com/agusperdanawindarto/FaHuSa-Games/archive/refs/heads/main.zip), ekstrak semua file, dan jalankan START-WINDOWS.cmd. Jendela server harus tetap terbuka. Jika Python belum tersedia, instal Python 3. Port lokal tetap 8770 agar riwayat tetap berada pada origin yang sama.
 
 ### 2. Pilih pemandu dan usia
 Pada beranda pilih Kak Fatimah, Bang Husain, atau Adik Satria. Pilih kembali untuk mengaktifkan pemandu otomatis per modul. Tentukan usia 3–4, 5–6, atau 7 tahun.
